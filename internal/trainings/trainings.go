@@ -29,6 +29,10 @@ func (t *Training) Parse(datastring string) (err error) {
 	if err != nil {
 		return err
 	}
+	if steps <= 0 {
+		return errors.New("steps must be positive")
+	}
+
 	t.Steps = steps
 
 	// тип треникровки
@@ -39,6 +43,11 @@ func (t *Training) Parse(datastring string) (err error) {
 	if err != nil {
 		return err
 	}
+
+	if duration <= 0 {
+		return errors.New("duration must be positive")
+	}
+
 	t.Duration = duration
 	
 	return nil

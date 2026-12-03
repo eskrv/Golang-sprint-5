@@ -29,9 +29,17 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 		return err
 	}
 
+	if ds.Steps <= 0{
+		return errors.New("steps must be positive")
+	}
+
 	ds.Duration, err = time.ParseDuration(parts[1])
 	if err != nil {
 		return err
+	}
+
+	if ds.Duration <= 0{
+		return errors.New("Duration must be positive")
 	}
 
 	return nil
@@ -46,6 +54,6 @@ func (ds DaySteps) ActionInfo() (string, error) {
 	}
 
 	return fmt.Sprintf(
-		"Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.",
+		"Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n",
 		ds.Steps, distanceKm, calories), nil
 }
